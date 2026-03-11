@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala is now Keralam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --saffron: #E8600A;
+      --deep-green: #0D3B2E;
+      --ivory: #F7F3EC;
+      --ink: #1A1208;
+      --muted: #7A6E5F;
+      --rule: #C8B89A;
+      --accent-gold: #C9882A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      border-bottom: 3px double var(--rule);
+      padding: 2rem 0 1.2rem;
+      text-align: center;
+      position: relative;
+      background: var(--ivory);
+    }
+    .masthead-dateline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .masthead-pub {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .masthead-rule {
+      width: 2px;
+      height: 2.5rem;
+      background: var(--rule);
+      margin: 0.8rem auto;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--saffron);
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1.8rem;
+    }
+    .hero-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+    h1.headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    h1.headline em {
+      font-style: italic;
+      color: var(--deep-green);
+    }
+    .hero-subhead {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.45rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 1.2rem auto 2rem;
+      line-height: 1.55;
+    }
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .hero-rule span {
+      height: 1px;
+      width: 80px;
+      background: var(--rule);
+      display: block;
+    }
+    .hero-rule-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--saffron);
+      transform: rotate(45deg);
+      display: block;
+    }
+    .byline {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── CONTENT GRID ── */
+    .content-wrapper {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* ── PULL QUOTE BANNER ── */
+    .pull-banner {
+      border-top: 3px solid var(--saffron);
+      border-bottom: 1px solid var(--rule);
+      padding: 2rem 2.5rem;
+      margin: 3rem 0;
+      background: linear-gradient(135deg, rgba(232,96,10,0.04) 0%, transparent 60%);
+      text-align: center;
+    }
+    .pull-banner blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      line-height: 1.4;
+      color: var(--deep-green);
+    }
+    .pull-banner cite {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.8rem;
+      font-style: normal;
+    }
+
+    /* ── ARTICLE COLUMNS ── */
+    .article-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 760px) {
+      .article-columns { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .col-section h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .col-section p {
+      font-size: 0.96rem;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+    .col-section p + p {
+      margin-top: 0.9rem;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      margin: 3.5rem 0;
+    }
+    .timeline-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--saffron);
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+      display: inline-block;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.4rem;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--rule);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.8rem;
+      padding-left: 1.5rem;
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: slideIn 0.5s ease forwards;
+    }
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    @keyframes slideIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -0.15rem;
+      top: 0.5rem;
+      width: 7px;
+      height: 7px;
+      background: var(--saffron);
+      transform: rotate(45deg);
+    }
+    .timeline-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.25rem;
+    }
+    .timeline-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── CONTEXT BOX ── */
+    .context-box {
+      background: var(--deep-green);
+      color: var(--ivory);
+      padding: 2.5rem;
+      margin: 3.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .context-box::before {
+      content: '⌘';
+      position: absolute;
+      right: 1.5rem;
+      top: 1rem;
+      font-size: 5rem;
+      opacity: 0.07;
+      line-height: 1;
+      color: var(--ivory);
+    }
+    .context-box h3 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247,243,236,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .context-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: rgba(247,243,236,0.88);
+    }
+    .context-box p + p { margin-top: 0.9rem; }
+
+    /* ── WHAT NEXT / TWO-COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+      margin: 3rem 0;
+      align-items: start;
+    }
+    @media (max-width: 680px) {
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    .two-col h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+      border-left: 3px solid var(--saffron);
+      padding-left: 0.8rem;
+    }
+    .two-col p {
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: var(--ink);
+    }
+    .two-col p + p { margin-top: 0.8rem; }
+
+    /* ── FACT CARD ── */
+    .fact-card {
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+    }
+    .fact-card h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--saffron);
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+    }
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.875rem;
+    }
+    .fact-row:last-child { border-bottom: none; }
+    .fact-label {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .fact-value {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--ink);
+      text-align: right;
+      max-width: 55%;
+    }
+
+    /* ── OPINION STRIP ── */
+    .opinion-strip {
+      border-top: 3px double var(--rule);
+      border-bottom: 3px double var(--rule);
+      padding: 2rem 0;
+      margin: 3rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 600px) {
+      .opinion-strip { grid-template-columns: 1fr; }
+    }
+    .opinion-item {
+      padding: 0 1rem;
+      border-left: 1px solid var(--rule);
+    }
+    .opinion-item:first-child { border-left: none; padding-left: 0; }
+    .opinion-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .opinion-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .opinion-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(247,243,236,0.4);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 2;
+    }
+    footer span {
+      color: rgba(247,243,236,0.7);
+    }
+
+    /* ── PAGE LOAD ANIMATION ── */
+    .hero, .content-wrapper {
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .content-wrapper { animation-delay: 0.3s; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── MALAYALAM DECO ── */
+    .malayalam-deco {
+      text-align: center;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      color: rgba(13,59,46,0.08);
+      letter-spacing: 0.1em;
+      margin: 0.5rem 0 2rem;
+      line-height: 1;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <p class="masthead-dateline">Wednesday, 11 March 2026 &nbsp;·&nbsp; India</p>
+    <div class="masthead-rule"></div>
+    <p class="masthead-pub">Special Report &nbsp;·&nbsp; Constitutional Affairs</p>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-tag">Historic</span>
+    <p class="hero-kicker">Union Cabinet · 24 February 2026</p>
+    <h1 class="headline">Kerala is now<br><em>Keralam</em></h1>
+    <div class="malayalam-deco">കേരളം</div>
+    <div class="hero-rule"><span></span><span class="hero-rule-diamond"></span><span></span></div>
+    <p class="hero-subhead">India's southernmost state reclaims the name its people have always used — correcting a colonial-era spelling entrenched in the Constitution since 1956.</p>
+    <p class="byline">Special Report &nbsp;·&nbsp; March 2026</p>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-wrapper">
+
+    <!-- THREE-COLUMN INTRO -->
+    <div class="article-columns">
+      <div class="col-section">
+        <h2>The Decision</h2>
+        <p>On 24 February 2026, the Union Cabinet chaired by Prime Minister Narendra Modi approved the proposal to alter the name of the State of Kerala to "Keralam" — the name the state has been called in Malayalam for centuries.</p>
+        <p>The approval sets in motion the constitutional process under Article 3 of the Constitution of India, which empowers Parliament to alter the name of any existing state by law.</p>
+      </div>
+      <div class="col-section">
+        <h2>Why the Change</h2>
+        <p>The word "Kerala" is a colonial-era anglicisation. British administrators could not pronounce names ending in 'm' or 'n' and altered spellings for administrative convenience. The result was a name that looked different from how Malayalam speakers had always said it.</p>
+        <p>"Keralam" combines <em>kera</em> (coconut) and <em>alam</em> (land of origin), literally meaning "land of coconuts." The earliest epigraphic reference appears in Emperor Ashoka's Rock Edict II (257 BCE) as "Keralaputra."</p>
+      </div>
+      <div class="col-section">
+        <h2>What Comes Next</h2>
+        <p>Following Cabinet approval, the President of India will refer the Kerala (Alteration of Name) Bill, 2026 to the Kerala Legislative Assembly for its views. After receiving the Assembly's opinion, the Union Government will introduce the Bill in Parliament.</p>
+        <p>The Bill requires only a simple majority in both Houses — it is not a constitutional amendment under Article 368. Once passed and given Presidential assent, "Keralam" becomes the official name across all documents, records, and the First Schedule of the Constitution.</p>
+      </div>
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="pull-banner">
+      <blockquote>"The name of our State is 'Keralam' in Malayalam Language. This Assembly unanimously appeals to the Central Government to take urgent steps for modifying the name as 'Keralam'."</blockquote>
+      <cite>— Kerala Legislative Assembly Resolution, 24 June 2024</cite>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline-section">
+      <h2>A Timeline of the Name Change</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">1 November 1956</div>
+          <div class="timeline-title">State of Kerala is formed</div>
+          <div class="timeline-body">The States Reorganisation Act merges Travancore, Cochin, and Malabar into a single Malayalam-speaking state. The anglicised "Kerala" is recorded in the First Schedule of the Constitution — not the native "Keralam."</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">24 June 2024</div>
+          <div class="timeline-title">Kerala Legislative Assembly passes unanimous resolution</div>
+          <div class="timeline-body">The Pinarayi Vijayan-led government moves a resolution calling on the Centre to amend the First Schedule under Article 3. The resolution is passed unanimously — supported by both the ruling LDF and the opposition BJP.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Late 2024 – Early 2026</div>
+          <div class="timeline-title">Ministry of Home Affairs processes the proposal</div>
+          <div class="timeline-body">The Ministry of Home Affairs examines the request. The Department of Legal Affairs and the Legislative Department under the Ministry of Law and Justice concur with the proposal. Union Home Minister Amit Shah gives his approval for the Cabinet note.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">24 February 2026</div>
+          <div class="timeline-title">Union Cabinet approves the Bill</div>
+          <div class="timeline-body">The Union Cabinet, chaired by PM Modi, formally approves the Kerala (Alteration of Name) Bill, 2026. Information & Broadcasting Minister Ashwini Vaishnaw briefs the press on the next steps. The decision comes weeks ahead of the 2026 Kerala Assembly elections.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Forthcoming</div>
+          <div class="timeline-title">Parliament passage &amp; Presidential assent</div>
+          <div class="timeline-body">The President refers the Bill to the Kerala Legislative Assembly for its views. After receipt of views, the Bill will be introduced in Parliament. A simple majority in both Lok Sabha and Rajya Sabha, followed by Presidential assent, will make the name official.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEXT BOX -->
+    <div class="context-box">
+      <h3>Historical Context</h3>
+      <p>India's Constitution-makers transliterated state names from colonial-era English records rather than from indigenous languages. The same impulse that renamed "Bombay" to "Mumbai," "Madras" to "Chennai," and "Calcutta" to "Kolkata" now reaches the First Schedule itself.</p>
+      <p>Notable precedents: Uttaranchal was renamed Uttarakhand in 2007, and Orissa became Odisha in 2011. Kerala's change follows the same pattern — bringing official names closer to how the people who live there have always spoken them. German scholar Herman Gundert, who compiled the first Malayalam-English dictionary, traced "Keralam" to "Cheram," the land of the Chera dynasty, with the root "cher" meaning "to join."</p>
+      <p>The Kerala Assembly specifically requested the change across all official languages recognised in the Eighth Schedule of the Constitution — not just English — ensuring total linguistic consistency.</p>
+    </div>
+
+    <!-- TWO-COL: WHAT CHANGES + FACT CARD -->
+    <div class="two-col">
+      <div>
+        <h3>What Actually Changes</h3>
+        <p>For residents, very little changes in daily life — Malayalam speakers have called it Keralam for centuries. The shift is an official correction to English-language records: the Constitution's First Schedule, government stationery, road signs, central government documents, and international references will all gradually transition.</p>
+        <p>Shashi Tharoor, Thiruvananthapuram MP, raised a pointed linguistic question in the interim: what becomes of the terms "Keralite" and "Keralan"? "Keralamite sounds like a microbe and Keralamian like a rare earth mineral," he wrote, suggesting a public competition for new demonyms.</p>
+        <p>Historians are broadly supportive. Dr. K.N. Ganesh of the Kerala Council of Historical Research described the change as "shifting the word from British colonial connotation to Malayalam linguistic connotation." The meaning, he noted, remains entirely the same.</p>
+      </div>
+      <div class="fact-card">
+        <h4>At a Glance</h4>
+        <div class="fact-row">
+          <span class="fact-label">Old official name</span>
+          <span class="fact-value">Kerala</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">New official name</span>
+          <span class="fact-value">Keralam</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">In Malayalam</span>
+          <span class="fact-value">കേരളം</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Meaning</span>
+          <span class="fact-value">Land of coconuts</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Governing provision</span>
+          <span class="fact-value">Article 3, Constitution of India</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">State resolution</span>
+          <span class="fact-value">24 June 2024 (unanimous)</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Cabinet approval</span>
+          <span class="fact-value">24 February 2026</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Parliamentary majority needed</span>
+          <span class="fact-value">Simple majority (not Art. 368)</span>
+        </div>
+        <div class="fact-row">
+          <span class="fact-label">Earliest historical reference</span>
+          <span class="fact-value">Ashoka's Rock Edict II, 257 BCE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPINION STRIP -->
+    <div class="opinion-strip">
+      <div class="opinion-item">
+        <div class="opinion-label">Cultural Significance</div>
+        <p class="opinion-text">"What is implied is that we are shifting the word from British colonial connotation to Malayalam linguistic connotation. The meaning remains the same."</p>
+        <div class="opinion-attr">— Dr. K.N. Ganesh, Kerala Council of Historical Research</div>
+      </div>
+      <div class="opinion-item">
+        <div class="opinion-label">Political Context</div>
+        <p class="opinion-text">"Kerala didn't become Keralam in 2026. Keralam was always the name, spoken by millions, rooted in ancient references, carried across centuries. The official change simply brings the written word in line with the spoken one."</p>
+        <div class="opinion-attr">— Commentary, Green Earth Trails</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <span>Kerala (Alteration of Name) Bill, 2026</span>&nbsp;·&nbsp;
+    Cabinet Approval: 24 February 2026&nbsp;·&nbsp;
+    Constitutional Provision: Article 3&nbsp;·&nbsp;
+    <span>Keralam &nbsp;കേരളം</span>
+  </footer>
+
+</body>
+</html>
